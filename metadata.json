@@ -1,0 +1,6 @@
+{
+  "name": "Sofía & Mateo — Invitación de Boda 3D",
+  "description": "Invitación de boda interactiva en 3D con sobre sellado con lacre, cronograma, mapa de la finca, autobuses, alojamientos, sugerencias musicales y confirmación RSVP.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,121 @@
+{
+  "entities": {
+    "Rsvp": {
+      "title": "Rsvp",
+      "description": "Confirmación de asistencia de un invitado o grupo familiar, incluyendo transporte y alergias.",
+      "type": "object",
+      "properties": {
+        "guestName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Nombre completo del invitado principal."
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 150,
+          "description": "Correo electrónico opcional para recordatorios."
+        },
+        "attending": {
+          "type": "boolean",
+          "description": "Si el invitado asistirá a la boda."
+        },
+        "guestsCount": {
+          "type": "integer",
+          "description": "Número total de asistentes incluidos en la confirmación (0 a 6)."
+        },
+        "busOption": {
+          "type": "string",
+          "enum": ["none", "outbound", "return", "both"],
+          "description": "Preferencia de autobús desde Madrid."
+        },
+        "allergies": {
+          "type": "array",
+          "description": "Lista acotada de alergias o preferencias alimentarias."
+        },
+        "dietaryNotes": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Detalles adicionales sobre alergias o menús infantiles."
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Dedicatoria o nota para los novios."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Marca temporal de creación del servidor."
+        }
+      },
+      "required": ["guestName", "attending", "guestsCount", "busOption", "allergies", "createdAt"]
+    },
+    "SongRequest": {
+      "title": "SongRequest",
+      "description": "Sugerencia musical de un invitado para la fiesta.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Título de la canción."
+        },
+        "artist": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Artista o grupo."
+        },
+        "suggestedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Nombre de pila o apodo de quien la sugiere."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Breve dedicatoria o motivo."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Marca temporal de creación del servidor."
+        }
+      },
+      "required": ["title", "artist", "suggestedBy", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Documento de administrador autorizado para consultar confirmaciones.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 150
+        }
+      },
+      "required": ["role", "email"]
+    }
+  },
+  "firestore": {
+    "/rsvps/{rsvpId}": {
+      "schema": { "$ref": "#/entities/Rsvp" },
+      "description": "Confirmaciones de asistencia privadas (creación pública validada, lectura exclusiva de novios)."
+    },
+    "/songRequests/{songId}": {
+      "schema": { "$ref": "#/entities/SongRequest" },
+      "description": "Lista pública colaborativa de canciones sugeridas para la fiesta (sin PII)."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Registro de administradores de la boda."
+    }
+  }
+}
